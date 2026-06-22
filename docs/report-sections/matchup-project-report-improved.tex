@@ -1,0 +1,1416 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt,a4paper]{article}
+\usepackage{xcolor}
+
+\usepackage[a4paper,margin=2.1cm,headheight=16pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+\setlist[itemize]{itemsep=2pt,topsep=3pt,leftmargin=*}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt,leftmargin=*}
+\definecolor{matchupblue}{HTML}{0B5CAD}
+\definecolor{matchupgreen}{HTML}{1B8C5A}
+\definecolor{matchupgray}{HTML}{F5F7FA}
+\titleformat{\section}{\Large\bfseries\color{matchupblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .3ex minus .2ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus .2ex minus .2ex}{.45ex}
+\titlespacing*{\subsubsection}{0pt}{.8ex plus .2ex minus .2ex}{.35ex}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{MatchUp Project Report}
+\rhead{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\sloppy
+
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{3} % numbered report sections
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\footnotesize}
+\newenvironment{Shaded}{\vspace{2pt}\begingroup\footnotesize}{\endgroup\vspace{2pt}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{0.50\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\renewcommand{\arraystretch}{1.08}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\begin{titlepage}
+  \centering
+  \vspace*{1.7cm}
+  {\color{matchupblue}\rule{0.78\textwidth}{1.4pt}\par}
+  \vspace{0.8cm}
+  {\Huge\bfseries MatchUp Project Report\par}
+  \vspace{0.5cm}
+  {\Large Webapplicatie voor tennis- en padelclubs\par}
+  \vspace{0.35cm}
+  {\large Programming Project Databases\par}
+  \vspace{1.1cm}
+  {\color{matchupgreen}\rule{0.50\textwidth}{0.8pt}\par}
+  \vspace{0.9cm}
+  {\large\bfseries Team 5\par}
+  \vspace{0.3cm}
+  {\normalsize Abdirahman Gurey, Nils Van de Velde, Ilyas Sefiani, Ahmed Meiyaki, Etienne El Hachem, Can Demet\par}
+  \vspace{0.7cm}
+  {\large \today\par}
+  \vfill
+  {\small Dit rapport beschrijft de architectuur, functionaliteiten, database, API-routes, ranking, scheduling, authenticatie, installatie en deployment van MatchUp.\par}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\clearpage
+\pagenumbering{arabic}
+\section{Project en technologieën}\label{project-en-technologieen}
+
+\subsection{Appbeschrijving}\label{appbeschrijving}
+
+MatchUp is een webapplicatie voor tennis- en padelclubs die een
+doorlopende laddercompetitie willen organiseren. Spelers kunnen zich
+registreren, lid worden van een club, teams vormen, beschikbaarheid
+invullen, wedstrijden plannen en scores indienen.
+
+Het verschil met een klassiek toernooi is dat de competitie continu
+loopt. Spelers blijven actief doordat ze via gewonnen wedstrijden
+stijgen in de ranking.
+
+\subsection{Doel van de app}\label{doel-van-de-app}
+
+De app lost drie praktische problemen op:
+
+\begin{itemize}
+\tightlist
+\item
+  Clubs hebben een centrale plek nodig voor leden, teams, ladders en
+  wedstrijden.
+\item
+  Spelers moeten eenvoudig matches kunnen plannen op basis van gedeelde
+  beschikbaarheid.
+\item
+  Rankings moeten automatisch worden bijgewerkt na bevestigde
+  resultaten.
+\end{itemize}
+
+\subsection{Technologieën}\label{technologieen}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Laag & Technologieën \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Frontend & React 19, TypeScript, Vite, React Router \\
+Backend & Python, Flask, Flask Blueprints, Flask-CORS \\
+Database & PostgreSQL, SQLAlchemy ORM, psycopg 3 \\
+Migraties & Flask-Migrate / Alembic \\
+Authenticatie & JWT Bearer tokens, Werkzeug password hashing \\
+Mail & Flask-Mail voor password reset en meldingen \\
+Scheduling & APScheduler voor reminders \\
+Testing & Pytest, Vitest, Playwright \\
+Deployment & Gunicorn, Nginx, systemd \\
+Hosting & Google Cloud Platform, \texttt{team5.ua-ppdb.com} \\
+\end{longtable}
+}
+
+\subsection{Belangrijke bestanden}\label{belangrijke-bestanden}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bestand/map
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Doel
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{backend/app.py} & Flask app factory, blueprint registratie en
+algemene API routes. \\
+\texttt{backend/db.py} & SQLAlchemy models, constraints en
+matchresultaatverwerking. \\
+\texttt{backend/routes/} & Auth, clubs, admin, matches, profile,
+calendar, reminders en friendly matches. \\
+\texttt{backend/matchmaking.py} & Automatische matchvoorstellen op basis
+van availability en ELO-gap. \\
+\texttt{backend/elo.py} & Eenvoudige ELO-berekening. \\
+\texttt{frontend/src/App.tsx} & React routes. \\
+\texttt{frontend/src/pages/} & Pagina's voor login, clubs, teams,
+matches, admin, profiel, enz. \\
+\texttt{nginx/webapp} & Productie reverse proxy. \\
+\texttt{service/webapp.service} & Gunicorn systemd service. \\
+\end{longtable}
+}
+
+\subsection{Screenshot}\label{screenshot}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Home screenshot}]{../screenshots/home-page.png}}
+\caption{Home screenshot}
+\end{figure}
+
+\clearpage
+\section{Functionaliteiten}\label{functionaliteiten}
+
+Deze sectie beschrijft alleen functionaliteiten die in de code terug te
+vinden zijn.
+
+\subsection{Account en profiel}\label{account-en-profiel}
+
+\begin{itemize}
+\tightlist
+\item
+  Registreren met naam, e-mail, geboortedatum, wachtwoord, gender en
+  optioneel telefoonnummer.
+\item
+  Login met JWT-token.
+\item
+  Password reset via tijdelijk reset-token.
+\item
+  Profiel ophalen en aanpassen.
+\item
+  E-mail, naam en geboortedatum apart wijzigen.
+\item
+  Profielstatistieken bekijken.
+\end{itemize}
+
+Screenshots:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Login screenshot}]{../screenshots/login-page.png}}
+\caption{Login screenshot}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Profiel screenshot}]{../screenshots/profile-page.png}}
+\caption{Profiel screenshot}
+\end{figure}
+
+\subsection{Clubs}\label{clubs}
+
+\begin{itemize}
+\tightlist
+\item
+  Clubs oplijsten.
+\item
+  Join request sturen naar een bestaande club.
+\item
+  Nieuwe club aanvragen met motivatie en optionele attachments.
+\item
+  Club admin kan join requests goedkeuren of weigeren.
+\item
+  Club admin kan clubleden bekijken.
+\item
+  Club verlaten of verwijderen wanneer de rechten dat toelaten.
+\end{itemize}
+
+Screenshot:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Clubs screenshot}]{../screenshots/clubs-page.png}}
+\caption{Clubs screenshot}
+\end{figure}
+
+\subsection{Teams en ladders}\label{teams-en-ladders}
+
+\begin{itemize}
+\tightlist
+\item
+  Teams bekijken.
+\item
+  Eigen teams bekijken.
+\item
+  Team aanmaken en team joinen.
+\item
+  Ladders bekijken binnen de eigen club.
+\item
+  Solo ladder joinen wanneer \texttt{team\_size\ =\ 1}.
+\item
+  Club admin kan ladders aanmaken.
+\item
+  Ladder ranking wordt getoond op basis van gemiddelde ELO van de
+  teamleden.
+\end{itemize}
+
+\begin{quote}
+Groot verschil tussen Teams en Ladders is dat je bij teams niet alle
+ladders ziet alleen ladders waar jij aan mee doet. Bij ladders zie je
+alle ladders binnen je club en kun je joinen als je aan de team\_size
+voldoet.
+\end{quote}
+
+Screenshots:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Teams screenshot}]{../screenshots/teams-page.png}}
+\caption{Teams screenshot}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Ladder screenshot}]{../screenshots/ladder-page.png}}
+\caption{Ladder screenshot}
+\end{figure}
+
+\subsection{Matches}\label{matches}
+
+De ladder match flow:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Match wordt aangemaakt als \texttt{pending}.
+\item
+  Beide teams bevestigen de match.
+\item
+  Match wordt \texttt{confirmed}.
+\item
+  Een team dient de score in.
+\item
+  Het andere team bevestigt of weigert de score.
+\item
+  Na bevestiging wordt de match \texttt{completed}.
+\item
+  ELO wordt aangepast.
+\end{enumerate}
+
+Ondersteunde acties:
+
+\begin{itemize}
+\tightlist
+\item
+  Match aanmaken, bekijken en filteren.
+\item
+  Match bevestigen of annuleren.
+\item
+  Scheduling claimen.
+\item
+  Beschikbare overlappende datums ophalen.
+\item
+  Datum en tijd definitief plannen.
+\item
+  Score indienen.
+\item
+  Score bevestigen of weigeren.
+\end{itemize}
+
+Screenshots:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Matches screenshot}]{../screenshots/matches-page.png}}
+\caption{Matches screenshot}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Score invoeren screenshot}]{../screenshots/submit-results-page.png}}
+\caption{Score invoeren screenshot}
+\end{figure}
+
+\subsection{Friendly Matches}\label{friendly-matches}
+
+Friendly matches staan los van de ladder ranking. Ze ondersteunen
+uitnodigen, accepteren/weigeren en score invoeren.
+
+Belangrijkste acties:
+
+\begin{itemize}
+\tightlist
+\item
+  Sporten en kandidaten ophalen.
+\item
+  Friendly match aanmaken.
+\item
+  Friendly match accepteren of weigeren.
+\item
+  Score toevoegen.
+\item
+  Friendly matches bekijken via de \texttt{My\ Matches} tab.
+\item
+  Open invites en friendly history bekijken.
+\item
+  Open friendly match invites verschijnen ook in de notificatiebel.
+\end{itemize}
+
+Screenshot:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Friendly matches screenshot}]{../screenshots/friendly-matches-page.png}}
+\caption{Friendly matches screenshot}
+\end{figure}
+
+\subsection{Availability}\label{availability}
+
+\begin{itemize}
+\tightlist
+\item
+  Spelers kunnen beschikbaarheid per dag toevoegen.
+\item
+  Spelers kunnen in weekmodus een volledige maandag-zondag week
+  selecteren.
+\item
+  In weekmodus kiest de speler de weekdagen waarop dezelfde uren gelden,
+  bijvoorbeeld maandag, woensdag en vrijdag.
+\item
+  \texttt{Repeat\ for} herhaalt het gekozen tijdslot over meerdere
+  weken.
+\item
+  De frontend zet een weekschema om naar gewone datum/tijdslots voordat
+  de data naar de backend gaat.
+\item
+  Spelers kunnen concrete tijdslots verwijderen voordat ze opslaan.
+\item
+  Na availability updates probeert de backend automatisch
+  matchvoorstellen te maken voor ladders waarin de speler actief is.
+\end{itemize}
+
+\subsection{Agenda, reminders en
+notificaties}\label{calendar-reminders-en-notifications}
+
+\begin{itemize}
+\tightlist
+\item
+  Calendar endpoint toont availability, ladder matches en friendly
+  matches.
+\item
+  De calendar gebruikt duidelijke states: geselecteerde dag is een
+  lichte border, availability is een groene dot, ladder match is een
+  oranje dot en friendly match is een blauwe dot.
+\item
+  In het dagpaneel ziet de gebruiker availability slots en matches voor
+  de geselecteerde dag.
+\item
+  In weekmodus ziet de gebruiker availability slots en matches voor de
+  geselecteerde week.
+\item
+  Match rows linken naar de matches-pagina. Friendly match rows linken
+  naar de friendly matches-pagina met matchweergave.
+\item
+  iCal-feed is beschikbaar via download en persoonlijke feed token.
+\item
+  Reminders kunnen per match worden ingesteld.
+\item
+  Notifications tonen onder andere join requests, team events, team
+  invites, matchbevestigingen en friendly match invites.
+\item
+  Notificaties worden niet automatisch verwijderd bij het sluiten van de
+  dropdown; de gebruiker verwijdert ze expliciet met het
+  prullenbak-icoon.
+\end{itemize}
+
+Screenshot:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Calendar screenshot}]{../screenshots/calendar-page.png}}
+\caption{Calendar screenshot}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Notificaties screenshot}]{../screenshots/notifications-dropdown.png}}
+\caption{Notificaties screenshot}
+\end{figure}
+
+\subsection{Admin}\label{admin}
+
+Site admins kunnen:
+
+\begin{itemize}
+\tightlist
+\item
+  Users oplijsten en verwijderen.
+\item
+  Clubs en teams bekijken.
+\item
+  Users aan clubs of teams koppelen.
+\item
+  Club requests bekijken, goedkeuren of weigeren.
+\item
+  Clubs verwijderen.
+\item
+  Ladder memberships van users bekijken.
+\end{itemize}
+
+Screenshot:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Admin screenshot}]{../screenshots/admin-page.png}}
+\caption{Admin screenshot}
+\end{figure}
+
+\clearpage
+\section{Database design}\label{database-design}
+
+De database is relationeel opgezet rond users, clubs, members, ladders,
+teams en matches. De SQLAlchemy models staan in \texttt{backend/db.py}.
+
+\subsection{Kernmodel}\label{kernmodel}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Doel
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{users} & Account, profiel, wachtwoordhash, globale admin flag en
+calendar token. \\
+\texttt{club} & Club waarvoor ladders georganiseerd worden. \\
+\texttt{member} & User binnen een club, inclusief club-admin flag en
+ELO. \\
+\texttt{sport} & Sportconfiguratie met \texttt{team\_size}. \\
+\texttt{ladder} & Competitie binnen een club voor een sport. \\
+\texttt{team} & Team binnen een ladder. \\
+\texttt{team\_member} & Koppelt members aan teams. \\
+\texttt{match} & Ladder match tussen twee teams. \\
+\texttt{score} & Setscores per ladder match. \\
+\end{longtable}
+}
+
+\subsection{Ondersteunende Tabellen}\label{ondersteunende-tabellen}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Doel
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{availability} & Beschikbare dagen per user. \\
+\texttt{availability\_slot} & Beschikbare tijdslots per user. \\
+\texttt{password\_reset\_token} & Tijdelijke reset tokens. \\
+\texttt{club\_request} & Aanvragen voor nieuwe clubs. \\
+\texttt{join\_request} & Aanvragen om lid te worden van een club. \\
+\texttt{team\_event} & Notificaties rond teams en matches. \\
+\texttt{friendly\_match} & Niet-ladder match. \\
+\texttt{friendly\_match\_player} & Spelers, response status en
+notificatie-dismiss status per friendly match. \\
+\texttt{friendly\_match\_set} & Setscores voor friendly matches. \\
+\texttt{match\_reminder} & Reminders per match en user. \\
+\end{longtable}
+}
+
+\clearpage
+\subsection{ERD}\label{erd}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio,trim=0 1700 0 0,clip,alt={MatchUp ERD bovenste deel}]{../screenshots/erd.png}
+\caption{Entity relationship diagram van MatchUp, bovenste deel}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio,trim=0 0 0 1700,clip,alt={MatchUp ERD onderste deel}]{../screenshots/erd.png}
+\caption{Entity relationship diagram van MatchUp, onderste deel}
+\end{figure}
+
+Indien de afbeelding niet beschikbaar is, is het ERD ook beschikbaar via:
+\url{https://dbdiagram.io/d/PPDB-6a0a1cbf697f99c16795be57}
+
+\clearpage
+
+\subsection{Belangrijke Constraints}\label{belangrijke-constraints}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Constraint
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Waarom
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{users.email} uniek & Een e-mailadres mag maar een account
+hebben. \\
+\texttt{uq\_user\_club\_membership} & Een user mag maar een keer lid
+zijn van dezelfde club. \\
+\texttt{uq\_team\_member} & Een member mag maar een keer in hetzelfde
+team zitten. \\
+\texttt{end\_date\ \textgreater{}=\ start\_date} & Ladderdatums moeten
+logisch zijn. \\
+\texttt{home\_team\_id\ !=\ away\_team\_id} & Een team kan niet tegen
+zichzelf spelen. \\
+Match status check & Alleen \texttt{pending}, \texttt{confirmed},
+\texttt{completed}, \texttt{cancelled}. \\
+Score check & Scores mogen niet negatief zijn. \\
+\texttt{end\_time\ \textgreater{}\ start\_time} & Availability slots
+moeten een geldige duur hebben. \\
+\end{longtable}
+}
+
+\subsection{Database Keuze}\label{database-keuze}
+
+PostgreSQL past bij dit project omdat de app veel relaties en
+constraints heeft. De database is niet alleen opslag, maar bewaakt ook
+dat belangrijke regels niet door de applicatie kunnen worden gebroken.
+
+\clearpage
+\section{REST API-routes}\label{rest-api-routes}
+
+De backend is een Flask API. De meeste \texttt{/api/...} routes
+gebruiken
+\texttt{Authorization:\ Bearer\ \textless{}token\textgreater{}}. Admin
+routes vereisen ook \texttt{admin\_required}.
+
+\subsection{Auth}\label{auth}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Methode & Route & Doel \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{POST} & \texttt{/api/auth/register} & User registreren. \\
+\texttt{POST} & \texttt{/api/auth/login} & JWT-token krijgen. \\
+\texttt{POST} & \texttt{/api/auth/forgot-password} & Resetlink
+aanvragen. \\
+\texttt{POST} & \texttt{/api/auth/reset-password} & Wachtwoord
+resetten. \\
+\end{longtable}
+}
+
+\subsection{Profile}\label{profile}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Methode & Route & Doel \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{GET} & \texttt{/api/profile} & Ophalen \\
+\texttt{PUT} & \texttt{/api/profile} & Aanpassen \\
+\texttt{GET} & \texttt{/api/profile/club-status} & Clubstatus \\
+\texttt{PUT} & \texttt{/api/profile/change-email} & E-mail wijzigen \\
+\texttt{PUT} & \texttt{/api/profile/change-name} & Naam wijzigen \\
+\texttt{PUT} & \texttt{/api/profile/change-birthday} & Geboortedatum
+wijzigen \\
+\texttt{GET} & \texttt{/api/profile/stats} & Statistieken \\
+\end{longtable}
+}
+
+\subsection{Clubs en ladders}\label{clubs-en-ladders}
+
+\subsubsection{Clubbeheer}\label{club-management}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{GET} \texttt{/api/clubs} -- Clubs tonen
+\item
+  \textbf{GET} \texttt{/api/clubs/\textless{}id\textgreater{}/members}
+  -- Clubleden (admin)
+\item
+  \textbf{POST}
+  \texttt{/api/clubs/\textless{}id\textgreater{}/join-request} -- Join
+  request sturen
+\item
+  \textbf{GET}
+  \texttt{/api/clubs/\textless{}id\textgreater{}/join-requests} -- Join
+  requests bekijken
+\item
+  \textbf{POST}
+  \texttt{/api/clubs/join-requests/\textless{}id\textgreater{}/review}
+  -- Verzoek goedkeuren/weigeren
+\item
+  \textbf{POST} \texttt{/api/clubs/request} -- Nieuwe club aanvragen
+\item
+  \textbf{POST} \texttt{/api/clubs/\textless{}id\textgreater{}/leave} --
+  Club verlaten
+\item
+  \textbf{DELETE} \texttt{/api/clubs/\textless{}id\textgreater{}} --
+  Club verwijderen
+\end{itemize}
+
+\subsubsection{Ladderbeheer}\label{ladder-management}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{POST} \texttt{/api/clubs/\textless{}id\textgreater{}/ladders}
+  -- Ladder aanmaken
+\item
+  \textbf{GET} \texttt{/api/clubs/\textless{}id\textgreater{}/ladders}
+  -- Ladders van de club
+\item
+  \textbf{GET} \texttt{/api/ladders} -- Mijn ladders tonen
+\item
+  \textbf{POST} \texttt{/api/ladders/\textless{}id\textgreater{}/join}
+  -- Solo ladder joinen
+\end{itemize}
+
+\subsection{Teams}\label{teams}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Methode & Route & Doel \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{GET} & \texttt{/api/teams} & Tonen \\
+\texttt{GET} & \texttt{/api/teams/my-teams} & Mijn teams \\
+\texttt{POST} & \texttt{/api/teams} & Aanmaken \\
+\texttt{POST} & \texttt{/api/teams/\textless{}id\textgreater{}/join} &
+Joinen \\
+\end{longtable}
+}
+
+\subsection{Availability}\label{availability-1}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Methode & Route & Doel \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{GET} & \texttt{/api/availability} & Ophalen \\
+\texttt{POST} & \texttt{/api/availability} & Opslaan \\
+\end{longtable}
+}
+
+Opmerking: de weekmodus in de frontend gebruikt geen aparte recurrence
+endpoint. De frontend berekent de concrete datums en stuurt die als
+normale \texttt{slots} naar \texttt{POST\ /api/availability}.
+
+\subsection{Matches}\label{matches-1}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Methode & Route & Doel \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{POST} & \texttt{/api/matches} & Aanmaken \\
+\texttt{GET} & \texttt{/api/matches} & Tonen/filteren \\
+\texttt{POST} &
+\texttt{/api/matches/\textless{}id\textgreater{}/confirm} &
+Bevestigen \\
+\texttt{POST} &
+\texttt{/api/matches/\textless{}id\textgreater{}/decline} & Annuleren \\
+\texttt{POST} & \texttt{/api/matches/\textless{}id\textgreater{}/result}
+& Score indienen \\
+\texttt{POST} &
+\texttt{/api/matches/\textless{}id\textgreater{}/confirm-results} &
+Score bevestigen \\
+\texttt{POST} &
+\texttt{/api/matches/\textless{}id\textgreater{}/decline-result} & Score
+weigeren \\
+\texttt{POST} &
+\texttt{/api/matches/\textless{}id\textgreater{}/claim-scheduling} &
+Planning claimen \\
+\texttt{GET} &
+\texttt{/api/matches/\textless{}id\textgreater{}/scheduling-info} &
+Overlap/contactinfo \\
+\texttt{POST} &
+\texttt{/api/matches/\textless{}id\textgreater{}/schedule} & Plannen \\
+\texttt{POST} & \texttt{/api/matches/matchmake/preview} & Preview
+matchmaking \\
+\texttt{POST} & \texttt{/api/matches/matchmake} & Matches genereren \\
+\end{longtable}
+}
+
+\subsection{Friendly Matches}\label{friendly-matches-1}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Methode & Route & Doel \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{GET} & \texttt{/api/friendly-matches/sports} & Sporten ophalen \\
+\texttt{GET} & \texttt{/api/friendly-matches/candidates} & Kandidaten
+tonen \\
+\texttt{POST} & \texttt{/api/friendly-matches} & Aanmaken \\
+\texttt{GET} &
+\texttt{/api/friendly-matches/\textless{}id\textgreater{}} & Detail \\
+\texttt{POST} &
+\texttt{/api/friendly-matches/\textless{}id\textgreater{}/accept} &
+Accepteren \\
+\texttt{POST} &
+\texttt{/api/friendly-matches/\textless{}id\textgreater{}/reject} &
+Afwijzen \\
+\texttt{POST} &
+\texttt{/api/friendly-matches/\textless{}id\textgreater{}/score} & Score
+invoeren \\
+\texttt{GET} &
+\texttt{/api/users/\textless{}id\textgreater{}/friendly-history} &
+Geschiedenis \\
+\end{longtable}
+}
+
+\subsection{Agenda, notificaties en
+reminders}\label{calendar-notifications-en-reminders}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Methode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Doel
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{GET} & \texttt{/api/calendar} & Events ophalen \\
+\texttt{GET} & \texttt{/api/calendar.ics} & iCal download \\
+\texttt{GET} &
+\path{/api/calendar/feed/<token>.ics} & iCal
+feed \\
+\texttt{GET} & \texttt{/api/notifications} & Notificaties ophalen \\
+\texttt{PATCH} & \texttt{/api/notifications/read} & Gelezen zetten \\
+\texttt{DELETE} &
+\path{/api/notifications/<type>/<id>}
+& Notificatie verwijderen \\
+\texttt{POST} & \texttt{/api/reminders} & Instellen \\
+\texttt{GET} & \texttt{/api/reminders} & Ophalen \\
+\texttt{DELETE} &
+\texttt{/api/reminders/\textless{}match\_id\textgreater{}} &
+Verwijderen \\
+\end{longtable}
+}
+
+\texttt{GET\ /api/calendar} combineert availability dates, availability
+slots, ladder match events en friendly match events. De frontend
+gebruikt het \texttt{type} veld om match events als ladder match of
+friendly match te tonen.
+
+\texttt{GET\ /api/notifications} combineert join requests, team
+events/team invites, match reminders en pending friendly match invites.
+\texttt{DELETE\ /api/notifications/\textless{}type\textgreater{}/\textless{}id\textgreater{}}
+verbergt een notificatie zonder de onderliggende aanvraag of friendly
+match te verwijderen.
+
+\subsection{Admin}\label{admin-1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{GET} \texttt{/api/admin/users} -- Users beheren
+\item
+  \textbf{DELETE} \texttt{/api/admin/users/\textless{}id\textgreater{}}
+  -- User verwijderen
+\item
+  \textbf{GET}
+  \texttt{/api/admin/users/\textless{}id\textgreater{}/details} --
+  Userdetails
+\item
+  \textbf{GET} \texttt{/api/admin/clubs} -- Clubs tonen
+\item
+  \textbf{GET} \texttt{/api/admin/teams} -- Teams tonen
+\item
+  \textbf{PUT}
+  \texttt{/api/admin/users/\textless{}id\textgreater{}/club} -- User
+  club aanpassen
+\item
+  \textbf{PUT}
+  \texttt{/api/admin/users/\textless{}id\textgreater{}/team} -- User
+  team aanpassen
+\item
+  \textbf{GET} \texttt{/api/admin/club-requests} -- Club requests tonen
+\item
+  \textbf{GET}
+  \texttt{/api/admin/club-requests/\textless{}id\textgreater{}} -- Club
+  request detail
+\item
+  \textbf{POST}
+  \texttt{/api/admin/club-requests/\textless{}id\textgreater{}/review}
+  -- Aanvraag beoordelen
+\item
+  \textbf{DELETE} \texttt{/api/admin/clubs/\textless{}id\textgreater{}}
+  -- Club verwijderen
+\item
+  \textbf{GET}
+  \texttt{/api/admin/users/\textless{}id\textgreater{}/ladder-memberships}
+  -- Ladder memberships
+\item
+  \textbf{DELETE}
+  \texttt{/api/admin/users/\textless{}id\textgreater{}/teams/\textless{}tid\textgreater{}}
+  -- User uit team verwijderen
+\end{itemize}
+
+\clearpage
+\section{Ranking en scheduling}\label{ranking-en-scheduling}
+
+\subsection{Ranking}\label{ranking}
+
+Ranking gebruikt \texttt{member.elo}. Een member is een user binnen een
+club, waardoor de rating aan clubdeelname gekoppeld is.
+
+Voor teams gebruikt de ladder het gemiddelde van de ELO van alle
+teamleden. Teams worden daarna van hoog naar laag gesorteerd.
+
+\subsection{ELO Update}\label{elo-update}
+
+De implementatie maakt gebruik van een geavanceerd ELO-systeem met
+competitive gaming formule en score margin-based K-factor adjustment.
+Dit is meer uitgebreid dan standaard ELO.
+
+\subsubsection{Team-ELO berekenen}\label{team-elo-berekening}
+
+Voor teams wordt de ELO berekend met de competitive gaming formule:
+
+\begin{verbatim}
+Team ELO = 0.7 * better_player_elo + 0.3 * worse_player_elo
+\end{verbatim}
+
+Dit benadrukt de sterkere speler in het team.
+
+\subsubsection{ELO-wijziging berekenen}\label{elo-change-berekening}
+
+Bij een bevestigde uitslag wordt per individuele speler de ELO als volgt
+aangepast:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Scores worden gelezen} uit \texttt{score} tabel.
+\item
+  \textbf{Winnaar bepaald} - home- en away-totaal worden vergeleken.
+\item
+  \textbf{Team ELO berekend} - voor beide teams met bovenstaande
+  formule.
+\item
+  \textbf{Score margin multiplier} - berekend op basis van winscore:
+
+\begin{verbatim}
+margin_multiplier = (winner_score - loser_score) / winner_score, capped at [0, 1]
+\end{verbatim}
+\item
+  \textbf{Expected score berekend} - op basis van ELO-verschil:
+
+\begin{verbatim}
+expected = 1.0 / (1.0 + 10^((opponent_elo - player_elo) / 400))
+\end{verbatim}
+\item
+  \textbf{K-factor aangepast} op basis van margin:
+
+\begin{verbatim}
+adjusted_k = 32 * (1 + margin_multiplier)
+\end{verbatim}
+\item
+  \textbf{ELO change voor elke speler}:
+
+\begin{verbatim}
+elo_change = adjusted_k * (actual - expected)
+\end{verbatim}
+
+  waarbij \texttt{actual\ =\ 1.0} voor winnaar, \texttt{0.0} voor
+  verliezer.
+\item
+  \textbf{De wijziging wordt toegepast} op alle members van beide teams.
+\item
+  \textbf{\texttt{match.elo\_applied} flag} voorkomt dubbele verwerking.
+\item
+  \textbf{\texttt{last\_activity} timestamp} wordt bijgewerkt voor alle
+  deelnemers.
+\end{enumerate}
+
+Dit systeem zorgt ervoor dat:
+
+\begin{itemize}
+\tightlist
+\item grotere winstmarges meer punten opleveren;
+\item het ELO-verschil meespeelt, waardoor onverwachte overwinningen zwaarder tellen;
+\item elke speler in een team individueel wordt beloond of bestraft.
+\end{itemize}
+
+\subsection{Availability}\label{availability-2}
+
+Spelers vullen beschikbare datums en tijdslots in:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{availability}: beschikbare dagen.
+\item
+  \texttt{availability\_slot}: start- en einduren op een dag.
+\end{itemize}
+
+De frontend ondersteunt twee invoermodi:
+
+\begin{itemize}
+\tightlist
+\item
+  Dagmodus: een speler voegt een tijdslot toe voor een geselecteerde
+  dag.
+\item
+  Weekmodus: een speler selecteert een maandag-zondag week, kiest een of
+  meerdere weekdagen en herhaalt hetzelfde tijdslot voor een aantal
+  weken.
+\end{itemize}
+
+Weekmodus blijft frontend-only. Voor het opslaan zet de frontend het
+weekschema om naar gewone availability-slotrecords. Daardoor blijft de
+backend simpel en werkt matchmaking met dezelfde data als voor gewone
+dag-slots.
+
+Deze data wordt gebruikt om automatische matchvoorstellen en
+scheduling-info te maken.
+
+\subsection{Automatische Matchmaking}\label{automatische-matchmaking}
+
+\texttt{backend/matchmaking.py} bouwt voorstellen per ladder:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Teams van de ladder ophalen.
+\item
+  Alleen volledige teams meenemen volgens \texttt{sport.team\_size}.
+\item
+  Beschikbaarheid per team berekenen als overlap van alle teamleden.
+\item
+  Teams combineren die minstens een gedeelde datum hebben.
+\item
+  Open bestaande matches tussen dezelfde teams overslaan.
+\item
+  ELO-gap berekenen.
+\item
+  Sorteren op laagste ELO-gap en vroegste datum.
+\item
+  Pending matches aanmaken als de gebruiker de preview accepteert.
+\end{enumerate}
+
+Routes:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{POST\ /api/matches/matchmake/preview}
+\item
+  \texttt{POST\ /api/matches/matchmake}
+\end{itemize}
+
+\subsection{Match Scheduling}\label{match-scheduling}
+
+Een pending match wordt concreet gepland via een scheduler:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Speler claimt scheduling met \texttt{/claim-scheduling}.
+\item
+  Backend bewaart \texttt{scheduled\_by}.
+\item
+  Scheduler vraagt \texttt{/scheduling-info} op.
+\item
+  Backend toont overlappende datums en contactinfo van andere spelers.
+\item
+  Scheduler kiest datum en tijd via \texttt{/schedule}.
+\item
+  Backend controleert opnieuw of alle spelers nog beschikbaar zijn.
+\item
+  Bij conflict volgt \texttt{availability\_conflict}; anders worden
+  \texttt{date} en \texttt{match\_time} opgeslagen.
+\end{enumerate}
+
+Screenshot:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Scheduling flow screenshot}]{../screenshots/demo-flow-scheduling.png}}
+\caption{Scheduling flow screenshot}
+\end{figure}
+
+\clearpage
+\section{Rollen en authenticatie}\label{rollen-en-authenticatie}
+
+\subsection{JWT Authenticatie}\label{jwt-authenticatie}
+
+Na login krijgt de frontend een JWT. De token bevat:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{sub}: user id.
+\item
+  \texttt{email}.
+\item
+  \texttt{first\_name}.
+\item
+  \texttt{is\_admin}.
+\item
+  \texttt{iat}: uitgegeven op.
+\item
+  \texttt{exp}: vervaltijd.
+\end{itemize}
+
+Protected routes gebruiken \texttt{@token\_required}. De decorator
+controleert de
+\texttt{Authorization:\ Bearer\ \textless{}token\textgreater{}} header
+en zet de decoded payload op \texttt{g.current\_user}.
+
+\subsection{Admin Guard}\label{admin-guard}
+
+Admin routes gebruiken ook \texttt{@admin\_required}. Deze checkt
+\texttt{g.current\_user{[}"is\_admin"{]}}. Zonder adminrechten geeft de
+API \texttt{403}.
+
+\subsection{Rollen}\label{rollen}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rechten
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gast & Registreren, login en password reset starten. \\
+Ingelogde speler & Profiel beheren, clubs bekijken, join requests
+sturen, teams beheren, availability invullen, matches spelen en friendly
+matches gebruiken. \\
+Club admin & Leden bekijken, join requests reviewen en ladders aanmaken
+voor eigen club. \\
+Site admin & Users, clubs, teams en club requests beheren via admin
+endpoints. \\
+\end{longtable}
+}
+
+\subsection{Belangrijke security
+checks}\label{belangrijke-security-checks}
+
+\begin{itemize}
+\tightlist
+\item
+  Wachtwoorden worden gehashed opgeslagen.
+\item
+  JWT is verplicht voor bijna alle \texttt{/api/...} routes.
+\item
+  Niet-admins zien alleen matches waarbij hun eigen team betrokken is.
+\item
+  Matchacties vereisen dat de user in een betrokken team zit, behalve
+  bij site admin.
+\item
+  Club admin functionaliteit controleert \texttt{member.is\_admin} voor
+  die club.
+\item
+  Password reset tokens verlopen en kunnen maar een keer gebruikt
+  worden.
+\end{itemize}
+
+\subsection{Beperkingen}\label{beperkingen}
+
+\begin{itemize}
+\tightlist
+\item
+  Globale site admin staat op \texttt{users.is\_admin}.
+\item
+  Club admin staat apart op \texttt{member.is\_admin}.
+\item
+  Dit is functioneel, maar in een grotere app zou een expliciet
+  permissiemodel overzichtelijker zijn.
+\end{itemize}
+
+\clearpage
+\section{Installatie}\label{installatie}
+
+Vereisten:
+
+\begin{itemize}
+\tightlist
+\item
+  Python 3.12+
+\item
+  Node.js 22+
+\item
+  PostgreSQL 15+
+\item
+  npm
+\end{itemize}
+
+Backend \texttt{.env} voorbeeld:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{DB\_USER=app}
+\NormalTok{DB\_PASSWORD=your\_password}
+\NormalTok{DB\_HOST=localhost}
+\NormalTok{DB\_PORT=5432}
+\NormalTok{DB\_NAME=matchup}
+\NormalTok{JWT\_SECRET=your\_jwt\_secret}
+\NormalTok{JWT\_EXPIRY\_HOURS=24}
+\NormalTok{FLASK\_DEBUG=true}
+\end{Highlighting}
+\end{Shaded}
+
+Database:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{psql} \AttributeTok{{-}U}\NormalTok{ postgres }\AttributeTok{{-}c} \StringTok{"CREATE USER app WITH PASSWORD \textquotesingle{}your\_password\textquotesingle{};"}
+\ExtensionTok{psql} \AttributeTok{{-}U}\NormalTok{ postgres }\AttributeTok{{-}c} \StringTok{"CREATE DATABASE matchup OWNER app;"}
+\end{Highlighting}
+\end{Shaded}
+
+Backend:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ backend}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ venv venv}
+\BuiltInTok{source}\NormalTok{ venv/bin/activate}
+\ExtensionTok{pip}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ requirements.txt}
+\ExtensionTok{python}\NormalTok{ app.py}
+\end{Highlighting}
+\end{Shaded}
+
+Frontend:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ frontend}
+\ExtensionTok{npm}\NormalTok{ install}
+\ExtensionTok{npm}\NormalTok{ run dev}
+\end{Highlighting}
+\end{Shaded}
+
+Standaard URLs:
+
+\begin{itemize}
+\tightlist
+\item
+  Backend: \texttt{http://localhost:5000}
+\item
+  Frontend: \texttt{http://localhost:5173}
+\end{itemize}
+
+\subsection{Tests}\label{tests}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ backend}
+\ExtensionTok{pytest}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ frontend}
+\ExtensionTok{npm}\NormalTok{ run test:run}
+\ExtensionTok{npm}\NormalTok{ run test:playwright}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{PDF maken van de
+documentatie}\label{pdf-maken-van-de-documentatie}
+
+\subsubsection{Vanuit dit TeX-bestand}\label{vanuit-dit-tex-bestand}
+
+De samengestelde PDF wordt vanuit dit TeX-bestand gebouwd. Twee runs zijn
+nodig zodat de inhoudsopgave en paginanummers correct worden bijgewerkt.
+
+\begin{verbatim}
+cd docs/report-sections
+pdflatex -interaction=nonstopmode matchup-project-report-improved.tex
+pdflatex -interaction=nonstopmode matchup-project-report-improved.tex
+\end{verbatim}
+
+\subsection{Deployment}\label{deployment}
+
+Productieconfig in de repo:
+
+\begin{itemize}
+\tightlist
+\item
+  Nginx serveert \texttt{frontend/dist}.
+\item
+  \texttt{/api/} wordt doorgestuurd naar Flask/Gunicorn.
+\item
+  Gunicorn draait met 3 workers via Unix socket.
+\item
+  systemd beheert de backend service.
+\item
+  Domein: \texttt{team5.ua-ppdb.com}.
+\item
+  HTTPS via Certbot/Let's Encrypt.
+\end{itemize}
+
+Deployment bewijs:
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={home-page.png}]{../screenshots/home-page.png}}
+\caption{Deployment bewijs: homepagina in productie}
+\end{figure}
+
+\end{document}

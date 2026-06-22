@@ -1,0 +1,16 @@
+:root {
+    --green: #2d6a4f;
+    --green-light: #40916c;
+    --green-pale: #d8f3dc;
+    --clay: #c9773b;
+    --clay-light: #e8975a;
+    --dark: #0d1b12;
+    --mid: #1b3a27;
+    --text: #f4f9f5;
+    --text-muted: #8fb59a;
+    --white: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.1);
+    --radius: 12px;
+    --navbar-height: 64px;
+}

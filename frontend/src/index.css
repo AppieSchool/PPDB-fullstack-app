@@ -1,0 +1,10 @@
+@import "./styles/base.css";
+@import "./styles/variable.css";
+
+html,
+body {
+    height: 100%;
+}
+body {
+    margin: 0;
+}

@@ -1,0 +1,10 @@
+"""
+Entry point for the MatchUp backend application.
+This script initializes and runs the Flask application.
+"""
+from app import create_app
+
+app = create_app()
+
+if __name__ == "__main__":
+    app.run("0.0.0.0", debug=app.config["DEBUG"])

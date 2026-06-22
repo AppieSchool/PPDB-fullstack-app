@@ -1,0 +1,47 @@
+/* ─── MESSAGE BANNER ─── */
+
+.message-banner {
+    position: fixed;
+    top: calc(var(--navbar-height) + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: max-content;
+    min-width: 300px;
+    max-width: min(600px, 90vw);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease;
+}
+
+.message-banner.success {
+    background-color: #2d6a4f;
+    color: #fff;
+}
+
+.message-banner.error {
+    background-color: #9b2335;
+    color: #fff;
+}
+
+.message-close {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}

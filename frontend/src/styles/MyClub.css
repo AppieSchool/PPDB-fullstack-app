@@ -1,0 +1,290 @@
+/* ─── MY CLUB ─── */
+
+.my-club-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    animation: fadeUp 0.4s ease both;
+}
+
+.my-club-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.club-title-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.club-icon-large {
+    font-size: 2.8rem;
+}
+
+.club-name-large {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.club-city-large {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.admin-badge {
+    background: rgba(64, 145, 108, 0.15);
+    color: var(--green-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.view-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 0.4rem;
+    border-radius: 12px;
+    width: max-content;
+}
+
+.view-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.view-tab.active {
+    background: var(--clay);
+    color: var(--white);
+}
+
+.danger-zone {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.danger-card {
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.danger-title {
+    color: #f87171;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.danger-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.request-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+}
+
+.request-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 600px) {
+    .club-name-large {
+        font-size: 2.2rem;
+    }
+    .danger-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ── Tables ── */
+.mc-table-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.mc-table-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mc-table-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.mc-table-wrapper {
+    overflow-x: auto;
+}
+
+.mc-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mc-table th {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.mc-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.95rem;
+}
+
+.mc-table tr:last-child td {
+    border-bottom: none;
+}
+
+.mc-empty {
+    padding: 3rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* ── Modals ── */
+.mc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.mc-modal {
+    background: #0d1b12;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    padding: 2.2rem;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.mc-modal-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.mc-modal-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.mc-modal-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 2rem;
+    letter-spacing: 1.5px;
+    margin: 0 0 0.5rem;
+}
+
+.mc-modal-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.mc-modal-footer {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.mc-btn-full {
+    flex: 1;
+    padding: 12px;
+}
+
+/* ── Create Ladder Form ── */
+.mc-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.mc-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+}
+
+.mc-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.mc-input, .mc-select, .mc-textarea {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.mc-input:focus, .mc-select:focus, .mc-textarea:focus {
+    border-color: var(--green-light);
+}
+
+.mc-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
