@@ -386,7 +386,7 @@
     color: #f87171;
     border: 1px solid rgba(239, 68, 68, 0.3);
     padding: 0.55rem 1rem;
-    borderRadius: 10px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 0.95rem;
     font-weight: 600;

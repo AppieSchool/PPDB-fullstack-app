@@ -35,7 +35,9 @@ export function useNotifications() {
     items: [],
   });
   const notifications =
-    notificationState.owner === loggedInUser ? notificationState.items : [];
+    loggedInUser && notificationState.owner === loggedInUser
+      ? notificationState.items
+      : [];
 
   const dismissNotification = useCallback(async (notification: Notification) => {
     const token = localStorage.getItem("token");
@@ -87,13 +89,15 @@ export function useNotifications() {
 
   useEffect(() => {
     if (!loggedInUser) {
-      setNotificationState({ owner: null, items: [] });
       return;
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchNotifications();
     const interval = window.setInterval(fetchNotifications, NOTIFICATION_POLL_INTERVAL_MS);
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearInterval(interval);
+    };
   }, [loggedInUser, fetchNotifications]);
 
   return { notifications, dismissNotification, refresh: fetchNotifications };

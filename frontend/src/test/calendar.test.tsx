@@ -169,6 +169,10 @@ describe("Calendar Component", () => {
   });
 
   it("shows match details for the selected date", async () => {
+    const eventDate = formatTestDate(
+      new Date(new Date().getFullYear(), new Date().getMonth(), 15),
+    );
+
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: async () => ({
@@ -178,7 +182,7 @@ describe("Calendar Component", () => {
           {
             id: "match-1",
             type: "match",
-            date: "2026-05-15",
+            date: eventDate,
             datetime: null,
             title: "Match vs Team B",
             status: "confirmed",
@@ -186,8 +190,8 @@ describe("Calendar Component", () => {
           {
             id: "friendly-2",
             type: "friendly_match",
-            date: "2026-05-15",
-            datetime: "2026-05-15T19:30:00",
+            date: eventDate,
+            datetime: `${eventDate}T19:30:00`,
             title: "Friendly match",
             status: "pending",
             duration_minutes: 90,
